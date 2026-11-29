@@ -8,16 +8,16 @@
     "packages": [
         {
             "name": "wsrv/client",
-            "version": "v1.0.0",
+            "version": "v1.1.0",
             "source": {
                 "type": "git",
                 "url": "https://github.com/DimathJayasinghe/wsrv.git",
-                "reference": "4317d454c9ee6c3f5f748ac734528537f4d9c5c7"
+                "reference": "0744a38c4249092be6f8ae33ea8945034abe57ba"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://api.github.com/repos/DimathJayasinghe/wsrv/zipball/4317d454c9ee6c3f5f748ac734528537f4d9c5c7",
-                "reference": "4317d454c9ee6c3f5f748ac734528537f4d9c5c7",
+                "url": "https://api.github.com/repos/DimathJayasinghe/wsrv/zipball/0744a38c4249092be6f8ae33ea8945034abe57ba",
+                "reference": "0744a38c4249092be6f8ae33ea8945034abe57ba",
                 "shasum": ""
             },
             "require": {
@@ -25,12 +25,21 @@
             },
             "suggest": {
                 "ext-ffi": "Needed only for the embedded server, Wsrv\\Embedded\\Server (PHP CLI); the sidecar client does not use it",
-                "ext-pcntl": "Needed only for signal handling in worker scripts (see the echo example in bindings/php/examples)"
+                "ext-pcntl": "Needed only for signal handling in worker scripts (see the echo example in bindings/php/examples)",
+                "ext-sodium": "Needed only for private-encrypted-* channels",
+                "laravel/framework": "Laravel 11 or newer: the `wsrv` broadcasting driver and `php artisan wsrv:echo` serve Laravel Echo through wsrvd (docs/LARAVEL_ECHO.md)"
             },
             "bin": [
                 "bindings/php/bin/wsrv-install-lib"
             ],
             "type": "library",
+            "extra": {
+                "laravel": {
+                    "providers": [
+                        "Wsrv\\Laravel\\WsrvServiceProvider"
+                    ]
+                }
+            },
             "autoload": {
                 "psr-4": {
                     "Wsrv\\": "bindings/php/src/"
@@ -41,12 +50,25 @@
                 "Apache-2.0"
             ],
             "description": "PHP client for the wsrvd WebSocket sidecar (IPC protocol v0) and an embedded server over FFI. Works on every PHP stack; the sidecar client is pure PHP.",
+            "keywords": [
+                "Broadcasting",
+                "WebSockets",
+                "laravel",
+                "laravel-echo",
+                "pubsub",
+                "pusher-protocol",
+                "realtime",
+                "rfc6455",
+                "sidecar",
+                "websocket",
+                "wsrvd"
+            ],
             "support": {
                 "issues": "https://github.com/DimathJayasinghe/wsrv/issues",
-                "source": "https://github.com/DimathJayasinghe/wsrv/tree/v1.0.0"
+                "source": "https://github.com/DimathJayasinghe/wsrv/tree/v1.1.0"
             },
-            "time": "2026-11-26T09:26:11+00:00",
-            "published-time": "2026-11-26T09:45:45+00:00"
+            "time": "2026-11-28T14:55:30+00:00",
+            "published-time": "2026-11-28T14:55:51+00:00"
         }
     ],
     "packages-dev": [],
